@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aakash Gautam | MERN Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f4f1ea;
+      --bg-card: #fbf9f5;
+      --bg-moss: #e7ede4;
+      --forest: #1f3a2c;
+      --forest-mid: #2f5241;
+      --sage: #6b8873;
+      --bark: #5c4938;
+      --text-main: #1b2821;
+      --text-muted: #526158;
+      --border-soft: rgba(31, 58, 44, 0.14);
+      --shadow-soft: 0 14px 36px rgba(31, 58, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(107, 136, 115, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(92, 73, 56, 0.10), transparent 34%),
+        radial-gradient(circle at 75% 85%, rgba(47, 82, 65, 0.12), transparent 40%);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 241, 234, 0.86);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--forest);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-moss);
+      color: var(--forest);
+      border: 1px solid rgba(47, 82, 65, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      line-height: 1.12;
+      color: var(--forest);
+      margin-bottom: 16px;
+      text-transform: capitalize;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 58ch;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #f9f8f4;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-mid);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-moss);
+      color: var(--forest);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #dce5d8;
+      transform: translateY(-2px);
+    }
+
+    .photo-frame {
+      position: relative;
+      background: var(--bg-card);
+      padding: 14px;
+      border-radius: 26px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      padding: 0 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .photo-caption strong {
+      color: var(--forest);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      color: var(--forest);
+    }
+
+    /* Cards & Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h3 {
+      font-family: "Fraunces", serif;
+      color: var(--forest);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stack-letter {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-moss);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .highlight-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      color: #f6f5f0;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .highlight-banner h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .highlight-banner p {
+      color: rgba(246, 245, 240, 0.88);
+      max-width: 72ch;
+    }
+
+    /* Contact Form */
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid rgba(47, 82, 65, 0.35);
+      border-color: var(--forest-mid);
+    }
+
+    .status-msg {
+      font-size: 0.9rem;
+      color: var(--forest);
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+
+      .photo-frame {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2,
+      .grid-4,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">Aakash Gautam</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#mern">MERN Stack</a></li>
+        <li><a href="#academy">Academy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div>
+        <div class="badge">Nature-Inspired Web Portfolio</div>
+        <h1>Aakash Gautam</h1>
+        <p class="hero-sub">
+          Learning MERN Stack Development by <strong>Shahil Dhakal</strong> at <strong>Vision Grid Academy</strong>.
+        </p>
+        <p class="hero-desc">
+          Building calm, structured, and responsive web applications rooted in clean fundamentals—inspired by the stillness and balance of natural landscapes.
+        </p>
+        <div class="btn-group">
+          <a href="#mern" class="btn btn-primary">Explore MERN Stack</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <img
+          src="WhatsApp Image 2026-12-06 at 11.31.36.jpeg"
+          alt="Aakash Gautam outdoors surrounded by trees and green hillside"
+        />
+        <div class="photo-caption">
+          <span><strong>Aakash Gautam</strong></span>
+          <span>MERN Stack Learner</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">About</div>
+          <h2>Grounded in Nature &amp; Code</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Who I Am</h3>
+            <p>
+              I am <strong>Aakash Gautam</strong>, learning <strong>MERN Stack Development</strong> under the guidance of <strong>Shahil Dhakal</strong> at <strong>Vision Grid Academy</strong>. I enjoy turning ideas into clean, practical web interfaces with a calm, organic aesthetic.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Learning Path</h3>
+            <p>
+              Through <strong>Vision Grid Academy</strong> and mentorship from <strong>Shahil Dhakal</strong>, I am developing end-to-end skills across frontend design, server logic, APIs, and database integration using the MERN stack.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mern">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Core Stack</div>
+          <h2>MERN Stack Focus</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="stack-letter">M</div>
+            <h3>MongoDB</h3>
+            <p>Document-based NoSQL database modeling, collections, and CRUD operations for modern apps.</p>
+          </div>
+          <div class="card">
+            <div class="stack-letter">E</div>
+            <h3>Express.js</h3>
+            <p>Lightweight Node.js web framework for structuring routes, middleware, and RESTful APIs.</p>
+          </div>
+          <div class="card">
+            <div class="stack-letter">R</div>
+            <h3>React</h3>
+            <p>Component-driven user interfaces, state management, props, and interactive single-page views.</p>
+          </div>
+          <div class="card">
+            <div class="stack-letter">N</div>
+            <h3>Node.js</h3>
+            <p>JavaScript runtime on the server side for handling asynchronous logic and backend services.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="academy">
+      <div class="container">
+        <div class="highlight-banner">
+          <h3>Vision Grid Academy • Mentored by Shahil Dhakal</h3>
+          <p>
+            Aakash Gautam learning MERN Stack Development by Shahil Dhakal at Vision Grid Academy—focused on writing clear, maintainable code and growing step by step into full-stack web development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Contact</div>
+          <h2>Say Hello</h2>
+        </div>
+        <div class="card">
+          <form id="contactForm">
+            <div class="form-row">
+              <div>
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" required />
+              </div>
+              <div>
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Write a message for Aakash Gautam..." required></textarea>
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+            <p id="statusMsg" class="status-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Aakash Gautam — Learning MERN Stack Development by Shahil Dhakal at Vision Grid Academy</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const sender = document.getElementById("name").value.trim();
+      statusMsg.textContent = `Thanks, ${sender}! Your message has been noted locally.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
